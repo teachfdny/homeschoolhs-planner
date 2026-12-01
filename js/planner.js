@@ -520,7 +520,7 @@ function checkBackupWarning() {
     }
 }
 // Email signup form
-const TRANSCRIPT_GROUP_ID = 'ID HERE';
+const TRANSCRIPT_GROUP_ID = '192251267781756329';
 
 document.getElementById('transcript-signup-form').addEventListener('submit', async function(e) {
     e.preventDefault();
