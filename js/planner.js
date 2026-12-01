@@ -519,3 +519,38 @@ function checkBackupWarning() {
         document.getElementById('backupWarning').style.display = 'none';
     }
 }
+// Email signup form
+const TRANSCRIPT_GROUP_ID = 'ID HERE';
+
+document.getElementById('transcript-signup-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('transcriptEmail').value;
+    const btn = document.getElementById('transcript-signup-btn');
+    const msg = document.getElementById('transcript-signup-msg');
+
+    btn.textContent = 'Subscribing...';
+    btn.disabled = true;
+
+    try {
+        const response = await fetch('/.netlify/functions/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, groupId: TRANSCRIPT_GROUP_ID })
+        });
+
+        if (response.ok) {
+            document.getElementById('transcript-signup-form').style.display = 'none';
+            msg.textContent = "You're in! Check your email for the worksheet.";
+            msg.style.color = '#0F9B78';
+            msg.style.fontWeight = '700';
+            msg.style.fontSize = '1rem';
+        } else {
+            throw new Error('Subscription failed');
+        }
+    } catch(err) {
+        btn.textContent = 'Send me the worksheet';
+        btn.disabled = false;
+        msg.textContent = 'Something went wrong — please try again or email us directly.';
+        msg.style.color = '#D44167';
+    }
+});
